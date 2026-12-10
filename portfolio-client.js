@@ -424,6 +424,7 @@ async function init() {
   initProjectModal();
   initScrollAnimations();
   initSmoothNavigation();
+  initSectionDirectory();
   initLampToggle();
 }
 
@@ -901,13 +902,15 @@ function initArcadeConsole() {
 
 // Smooth scroll navigation
 function initSmoothNavigation() {
-  document.querySelectorAll('header nav a[href^="#"]').forEach(anchor => {
+  document.querySelectorAll('.section-directory a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
       e.preventDefault();
       const targetId = this.getAttribute('href');
       const targetElement = document.querySelector(targetId);
       
       if (targetElement) {
+        document.querySelectorAll('.section-directory a[aria-current="location"]').forEach(link => link.removeAttribute('aria-current'));
+        this.setAttribute('aria-current', 'location');
         const headerOffset = 80; // Offset for fixed header if any
         const elementPosition = targetElement.getBoundingClientRect().top;
         const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
@@ -925,6 +928,68 @@ function initSmoothNavigation() {
       }
     });
   });
+}
+
+function initSectionDirectory() {
+  const directory = document.querySelector('.section-directory');
+  if (!directory) return;
+
+  const links = [...directory.querySelectorAll('a[href^="#"]')];
+  const sections = links
+    .map(link => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let scrollTimer;
+  let frameRequested = false;
+
+  const updateCurrent = () => {
+    frameRequested = false;
+    const marker = window.innerHeight * 0.46;
+    let current = null;
+    let lastPassed = null;
+
+    for (const section of sections) {
+      const bounds = section.getBoundingClientRect();
+      if (bounds.top <= marker) lastPassed = section;
+      if (bounds.top <= marker && bounds.bottom > marker) {
+        current = section;
+        break;
+      }
+    }
+    current ||= lastPassed;
+
+    links.forEach(link => {
+      const active = current && link.getAttribute('href') === `#${current.id}`;
+      if (active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+
+    const activeLink = links.find(link => link.hasAttribute('aria-current'));
+    if (activeLink) {
+      const linkLeft = activeLink.offsetLeft;
+      const linkRight = linkLeft + activeLink.offsetWidth;
+      if (linkLeft < directory.scrollLeft || linkRight > directory.scrollLeft + directory.clientWidth) {
+        directory.scrollTo({
+          left: linkLeft - (directory.clientWidth - activeLink.offsetWidth) / 2,
+          behavior: reducedMotion ? 'auto' : 'smooth'
+        });
+      }
+    }
+  };
+
+  const onScroll = () => {
+    directory.classList.add('is-scrolling');
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => directory.classList.remove('is-scrolling'), 180);
+    if (!frameRequested) {
+      frameRequested = true;
+      requestAnimationFrame(updateCurrent);
+    }
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', updateCurrent, { passive: true });
+  updateCurrent();
 }
 
 // Scroll-triggered animations

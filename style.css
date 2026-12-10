@@ -522,7 +522,7 @@ header > p::before {
 }
 
 /* Navigation - modern gaming style */
-header nav { 
+.section-directory {
   display: flex; 
   flex-wrap: wrap; 
   gap: var(--sp-3);
@@ -530,7 +530,7 @@ header nav {
   border-top: 1px solid rgba(255, 217, 61, 0.15);
 }
 
-header nav a {
+.section-directory a {
   display: inline-flex; 
   align-items: center; 
   min-height: 44px;
@@ -555,7 +555,7 @@ header nav a {
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
-header nav a::before {
+.section-directory a::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -564,7 +564,7 @@ header nav a::before {
   transition: opacity var(--dur-fast) var(--ease);
 }
 
-header nav a:hover {
+.section-directory a:hover {
   color: var(--c-text-bright);
   border-color: var(--c-led);
   border-bottom-color: var(--c-led);
@@ -575,16 +575,17 @@ header nav a:hover {
     inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
-header nav a:hover::before {
+.section-directory a:hover::before {
   opacity: 1;
 }
 
-header nav a:active { 
+.section-directory a:active {
   transform: translateY(0);
   border-bottom-width: 1px;
 }
 
-header :focus-visible { 
+header :focus-visible,
+.section-directory :focus-visible {
   outline: 2px solid var(--c-led); 
   outline-offset: 3px;
   border-radius: 2px;
@@ -2773,15 +2774,15 @@ body.archive-dialog-open { overflow: hidden; }
   font-size: var(--fs-xs);
 }
 
-header nav { gap: 10px; }
+.section-directory { gap: 10px; }
 
-header nav a {
+.section-directory a {
   padding-inline: clamp(12px, 1.5vw, 22px);
   font-size: clamp(11px, .86vw, 13px);
 }
 
 /* Keep the section directory within reach as visitors move through the page. */
-header nav[aria-label="Sections"] {
+.section-directory {
   position: fixed;
   z-index: 1000;
   left: 50%;
@@ -2797,6 +2798,7 @@ header nav[aria-label="Sections"] {
   overscroll-behavior-x: contain;
   scrollbar-width: none;
   transform: translateX(-50%);
+  transition: transform .22s ease-out, border-color .22s ease, box-shadow .22s ease, background-color .22s ease;
   border: 1px solid rgba(174, 187, 216, .32);
   border-radius: 13px;
   background: rgba(27, 31, 44, .94);
@@ -2805,13 +2807,29 @@ header nav[aria-label="Sections"] {
   backdrop-filter: blur(12px);
 }
 
-header nav[aria-label="Sections"]::-webkit-scrollbar { display: none; }
+.section-directory::-webkit-scrollbar { display: none; }
 
-header nav[aria-label="Sections"] a {
+.section-directory a {
   flex: 0 0 auto;
   min-height: 42px;
   padding-inline: clamp(12px, 1.2vw, 18px);
 }
+
+.section-directory.is-scrolling {
+  transform: translate(-50%, -5px);
+  border-color: rgba(255, 217, 61, .62);
+  box-shadow: 0 11px 30px rgba(0, 0, 0, .48), 0 0 18px rgba(255, 217, 61, .16), inset 0 1px 0 rgba(255, 255, 255, .13);
+}
+
+.section-directory a[aria-current="location"] {
+  color: #fff0a8;
+  border-color: var(--c-led);
+  border-bottom-color: var(--c-led);
+  background: linear-gradient(135deg, rgba(255,217,61,.22), rgba(62,58,46,.9));
+  box-shadow: 0 0 14px rgba(255,217,61,.27), inset 0 1px 0 rgba(255,255,255,.16);
+}
+
+.section-directory a[aria-current="location"]::before { opacity: .45; }
 
 footer { padding-bottom: calc(var(--sp-16) + 64px + env(safe-area-inset-bottom)); }
 
@@ -2823,12 +2841,13 @@ footer { padding-bottom: calc(var(--sp-16) + 64px + env(safe-area-inset-bottom))
 @media (max-width: 719px) {
   #skills .skill-groups { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   #skills .skill-group { padding-top: 12px; }
-  header nav { gap: 7px; }
-  header nav a { min-height: 40px; padding-inline: 11px; font-size: 11px; }
+  .section-directory { gap: 7px; }
+  .section-directory a { min-height: 40px; padding-inline: 11px; font-size: 11px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   #skills::after { animation: none; }
+  .section-directory { scroll-behavior: auto; transition: none; }
 }
 
 /* A small vintage desktop for browsing personal and experience photos. */
@@ -3285,13 +3304,6 @@ header .hero-copy > p::before { content: none; }
 .hero-console__speaker { display: flex; justify-content: flex-end; gap: 5px; padding-right: 8px; }
 .hero-console__speaker i { width: 4px; height: 4px; border-radius: 50%; background: #11141c; box-shadow: inset 0 1px 1px rgba(0,0,0,.8), 0 1px rgba(255,255,255,.12); }
 
-header nav {
-  width: 100%;
-  max-width: var(--content-w);
-  margin: 24px auto 0;
-  justify-content: center;
-}
-
 @media (max-width: 767px) {
   header { padding-block: 20px 36px; }
   header .hero-layout {
@@ -3305,7 +3317,6 @@ header nav {
   .hero-console__screen { min-height: 190px; }
   .hero-console__controls { flex-direction: column; gap: 12px; }
   .hero-console__controls { padding-inline: 0; }
-  header nav { margin-top: 32px; justify-content: flex-start; }
 }
 
 @media (min-width: 1024px) {
