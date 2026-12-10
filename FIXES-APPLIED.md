@@ -49,7 +49,7 @@ this.mouse.y = e.clientY;
 const mouseYWithScroll = this.mouse.y + scrollY;
 ```
 
-### `app.js`
+### `portfolio-client.js`
 ```javascript
 // Added new function:
 function initSmoothNavigation() {

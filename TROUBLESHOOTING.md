@@ -26,7 +26,7 @@ Then open: http://localhost:8000
 #### Method 3: Node.js Server
 ```powershell
 # In the Portfolio folder
-node server.js
+node local-server.cjs
 ```
 Then open: http://localhost:8000
 
@@ -47,7 +47,7 @@ You need to install Python:
 
 ### Alternative (if you have Node.js)
 ```powershell
-node server.js
+node local-server.cjs
 ```
 
 ---
@@ -69,8 +69,8 @@ Error: `Address already in use` or `Port 8000 is already in use`
 # Python
 python -m http.server 8001
 
-# Node.js - edit server.js and change PORT to 8001
-node server.js
+# Node.js - edit local-server.cjs and change PORT to 8001
+node local-server.cjs
 ```
 Then visit: http://localhost:8001
 
@@ -206,7 +206,7 @@ Run this checklist:
 3. **Verify files are in place:**
    ```powershell
    ls *.html, *.js, *.txt
-   # Should show: index.html, app.js, catalog.js, catalog.txt
+   # Should show: index.html, portfolio-client.js, catalog.js, catalog.txt
    ```
 
 4. **Test with minimal project:**

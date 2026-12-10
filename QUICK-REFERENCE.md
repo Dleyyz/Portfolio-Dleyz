@@ -6,7 +6,7 @@
 |--------|---------|----------------|
 | **Easiest** | Double-click `start-server.bat` | ✅ Yes |
 | Python | `python -m http.server 8000` | ❌ Manual |
-| Node.js | `node server.js` | ❌ Manual |
+| Node.js | `node local-server.cjs` | ❌ Manual |
 
 **URL:** http://localhost:8000
 

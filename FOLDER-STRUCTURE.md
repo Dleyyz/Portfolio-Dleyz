@@ -6,7 +6,7 @@
 Portfolio/
 ├── index.html              # Main HTML file
 ├── style.css              # All styles
-├── app.js                 # Main JavaScript
+├── portfolio-client.js    # Main browser JavaScript
 ├── catalog.js             # Catalog parser
 ├── catalog.txt            # PROJECT LIST - Edit this to add/change projects
 │

@@ -17,7 +17,7 @@ A personal portfolio that presents the owner's Android projects and lets visitor
 Not stated yet (skipped by the owner). The one fact that sets it apart in code is the in-browser live demo of Android apps in a phone frame.
 
 ## Capabilities and Constraints
-- Static site, no build step: index.html, style.css, app.js, catalog.js, catalog.txt. Deploy by publishing the root.
+- Static site, no build step: index.html, style.css, portfolio-client.js, catalog.js, catalog.txt. Deploy by publishing the root.
 - catalog.txt is the only file edited to add or change projects (title, description, tags, source, optional demo and requires).
 - Live demo viewer (Restart, Close, Fullscreen, retry, error states) is behavior owned by the android-app-live-demos spec and must not change.
 - Content Security Policy in index.html: default-src 'self'; img-src 'self' data:; frame-src https:.

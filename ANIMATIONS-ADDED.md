@@ -83,7 +83,7 @@ Everything responds to interactions:
 
 ### Files Modified:
 - ✅ `style.css` - Animation styles, keyframes, effects
-- ✅ `app.js` - Scroll observer, animation triggers
+- ✅ `portfolio-client.js` - Scroll observer, animation triggers
 - ✅ `index.html` - Script inclusion
 
 ### Files Added:
@@ -148,7 +148,7 @@ In `style.css`, comment out:
 ```
 
 ### Adjust Scroll Animation Delays
-In `app.js` function `initScrollAnimations()`:
+In `portfolio-client.js` function `initScrollAnimations()`:
 ```javascript
 item.style.transitionDelay = `${i * 0.1}s`;  // Change 0.1s
 ```
