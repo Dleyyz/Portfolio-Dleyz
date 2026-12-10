@@ -417,7 +417,7 @@ async function init() {
     banner("Project catalog could not be loaded");
   }
   renderCards();
-  initCredentialFilters();
+  initCredentialArchive();
   initPhotoComputer();
   initEducationTablet();
   initArcadeConsole();
@@ -427,15 +427,21 @@ async function init() {
   initLampToggle();
 }
 
-function initCredentialFilters() {
+function initCredentialArchive() {
   const filters = document.querySelector(".credential-filters");
   const list = document.querySelector("#certifications .entries");
-  if (!filters || !list) return;
+  const dialog = document.querySelector(".achievement-dialog");
+  if (!filters || !list || !dialog) return;
 
   const cards = [...list.querySelectorAll(":scope > li[data-credential-category]")];
   const buttons = [...filters.querySelectorAll("[data-credential-filter]")];
   const status = document.querySelector("[data-credential-filter-status]");
   const counts = { all: cards.length };
+  const pendingHides = new Map();
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let filterVersion = 0;
+  let dialogCloseTimer = null;
+  let dialogTrigger = null;
   cards.forEach((card) => {
     const category = card.dataset.credentialCategory;
     counts[category] = (counts[category] || 0) + 1;
@@ -444,20 +450,147 @@ function initCredentialFilters() {
   filters.querySelectorAll("[data-filter-count]").forEach((count) => {
     count.textContent = counts[count.dataset.filterCount] || 0;
   });
+  const total = document.querySelector("[data-credential-total]");
+  if (total) total.textContent = String(cards.length).padStart(2, "0");
   filters.hidden = false;
+
+  const applyFilter = (selected) => {
+    const version = ++filterVersion;
+    buttons.forEach((item) => item.setAttribute("aria-pressed", String(item.dataset.credentialFilter === selected)));
+    let visible = 0;
+    cards.forEach((card) => {
+      const shouldShow = selected === "all" || card.dataset.credentialCategory === selected;
+      const pending = pendingHides.get(card);
+      if (pending) clearTimeout(pending);
+      pendingHides.delete(card);
+      card.style.transitionDelay = "0ms";
+
+      if (shouldShow) {
+        visible++;
+        card.hidden = false;
+        card.classList.remove("is-filtering-out");
+        card.classList.add("is-filtering-in");
+        requestAnimationFrame(() => card.classList.remove("is-filtering-in"));
+      } else if (!card.hidden) {
+        card.classList.remove("is-filtering-in");
+        card.classList.add("is-filtering-out");
+        const timer = window.setTimeout(() => {
+          if (version !== filterVersion || card.dataset.credentialCategory === selected) return;
+          card.hidden = true;
+          card.classList.remove("is-filtering-out");
+          pendingHides.delete(card);
+        }, reducedMotion.matches ? 0 : 210);
+        pendingHides.set(card, timer);
+      }
+    });
+    if (status) {
+      const label = selected === "all" ? "achievements" : selected === "badge" ? "badges" : `${selected}s`;
+      status.textContent = `Showing ${visible} ${label}.`;
+    }
+  };
 
   filters.addEventListener("click", (event) => {
     const button = event.target.closest("[data-credential-filter]");
     if (!button) return;
-    const selected = button.dataset.credentialFilter;
-    buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
-    let visible = 0;
-    cards.forEach((card) => {
-      card.hidden = selected !== "all" && card.dataset.credentialCategory !== selected;
-      if (!card.hidden) visible++;
-    });
-    if (status) status.textContent = `Showing ${visible} ${selected === "all" ? "credentials" : selected === "badge" ? "badges" : `${selected}s`}.`;
+    applyFilter(button.dataset.credentialFilter);
   });
+
+  const closeDialog = () => {
+    if (!dialog.open || dialog.classList.contains("is-closing")) return;
+    if (reducedMotion.matches) {
+      dialog.close();
+      return;
+    }
+    dialog.classList.add("is-closing");
+    dialogCloseTimer = window.setTimeout(() => {
+      if (dialog.open) dialog.close();
+      dialog.classList.remove("is-closing");
+      dialogCloseTimer = null;
+    }, 300);
+  };
+
+  list.addEventListener("click", (event) => {
+    const trigger = event.target.closest("[data-credential-open]");
+    if (!trigger) return;
+    const card = trigger.closest(".achievement-card");
+    if (!card) return;
+
+    dialogTrigger = trigger;
+    const title = card.querySelector(".achievement-card__title")?.textContent.trim() || "Achievement document";
+    const type = card.querySelector(".credential-type")?.textContent.trim() || "Achievement";
+    const rarity = card.querySelector(".credential-rarity")?.textContent.trim() || "";
+    const issuer = card.dataset.credentialIssuer || "";
+    const date = card.dataset.credentialDate || "";
+    dialog.dataset.accent = card.classList.contains("achievement-card--legendary") ? "gold" : card.classList.contains("achievement-card--badge-teal") ? "teal" : card.classList.contains("achievement-card--research") ? "cyan" : card.classList.contains("achievement-card--programme") ? "violet" : "coral";
+    dialog.querySelector("[data-dialog-index]").textContent = card.querySelector(".achievement-card__index")?.textContent.trim() || "A–00";
+    dialog.querySelector("[data-dialog-category]").textContent = type;
+    dialog.querySelector("[data-dialog-rarity]").textContent = rarity;
+    dialog.querySelector("[data-dialog-title]").textContent = title;
+    const issuerNode = dialog.querySelector("[data-dialog-issuer]");
+    const dateNode = dialog.querySelector("[data-dialog-date]");
+    issuerNode.textContent = issuer;
+    dateNode.textContent = date;
+    issuerNode.hidden = !issuer;
+    dateNode.hidden = !date;
+
+    const documentSlot = dialog.querySelector("[data-dialog-document]");
+    documentSlot.replaceChildren();
+    if (trigger.dataset.credentialKind === "image") {
+      documentSlot.append(el("img", {
+        src: trigger.dataset.credentialSrc,
+        alt: `Preview of ${title}`,
+        draggable: false,
+      }));
+    } else if (trigger.dataset.credentialKind === "pdf") {
+      documentSlot.append(el("iframe", {
+        src: `${trigger.dataset.credentialSrc}#toolbar=0&navpanes=0`,
+        title: `${title} document preview`,
+        loading: "lazy",
+      }));
+    } else {
+      documentSlot.append(el("div", { className: "achievement-document-placeholder", textContent: "Document preview unavailable" }));
+    }
+
+    dialog.classList.remove("is-closing");
+    if (dialogCloseTimer) clearTimeout(dialogCloseTimer);
+    dialogCloseTimer = null;
+    dialog.showModal();
+    document.body.classList.add("archive-dialog-open");
+    dialog.querySelector("[data-credential-close]").focus();
+  });
+
+  dialog.querySelector("[data-credential-close]").addEventListener("click", closeDialog);
+  dialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeDialog();
+  });
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) closeDialog();
+  });
+  dialog.addEventListener("close", () => {
+    document.body.classList.remove("archive-dialog-open");
+    dialog.classList.remove("is-closing");
+    dialog.querySelector("[data-dialog-document]").replaceChildren();
+    dialogTrigger?.focus();
+    dialogTrigger = null;
+  });
+
+  if (!reducedMotion.matches && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    cards.forEach((card) => {
+      const trigger = card.querySelector(".achievement-card__trigger");
+      trigger.addEventListener("pointermove", (event) => {
+        const rect = trigger.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        trigger.style.setProperty("--tilt-x", `${(x * 3).toFixed(2)}deg`);
+        trigger.style.setProperty("--tilt-y", `${(-y * 3).toFixed(2)}deg`);
+      });
+      trigger.addEventListener("pointerleave", () => {
+        trigger.style.setProperty("--tilt-x", "0deg");
+        trigger.style.setProperty("--tilt-y", "0deg");
+      });
+    });
+  }
 }
 
 function initPhotoComputer() {
