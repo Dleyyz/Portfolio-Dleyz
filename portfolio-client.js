@@ -548,6 +548,13 @@ function initCredentialArchive() {
         title: `${title} document preview`,
         loading: "lazy",
       }));
+      documentSlot.append(el("a", {
+        className: "achievement-document-open",
+        href: trigger.dataset.credentialSrc,
+        target: "_blank",
+        rel: "noopener noreferrer",
+        ariaLabel: `Open full preview of ${title} in a new tab`,
+      }, "Open full preview"));
     } else {
       documentSlot.append(el("div", { className: "achievement-document-placeholder", textContent: "Document preview unavailable" }));
     }
