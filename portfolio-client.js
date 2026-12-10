@@ -948,19 +948,19 @@ function initScrollAnimations() {
   }, observerOptions);
 
   // Observe all sections
-  document.querySelectorAll('#about, #skills, #experience, #education, #case-studies, #certifications').forEach(section => {
+  document.querySelectorAll('#about, #skills, #experience, #education, #certifications').forEach(section => {
     section.classList.add('fade-in');
     observer.observe(section);
   });
 
   // Observe section titles
-  document.querySelectorAll('#about h2, #skills h2, #experience h2, #education h2, #case-studies h2, #certifications h2').forEach(title => {
+  document.querySelectorAll('#about h2, #skills h2, #experience h2, #education h2, #certifications h2').forEach(title => {
     title.classList.add('slide-in-left');
     observer.observe(title);
   });
 
   // Observe skill groups
-  document.querySelectorAll('.skill-groups > div').forEach((item, i) => {
+  document.querySelectorAll('.skill-groups > *').forEach((item, i) => {
     item.classList.add('scale-in');
     item.style.transitionDelay = `${i * 0.1}s`;
     observer.observe(item);

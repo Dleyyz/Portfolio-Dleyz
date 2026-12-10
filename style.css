@@ -139,7 +139,7 @@ p { max-width: 65ch; }
   white-space: nowrap; 
 }
 
-header, main, #about, #skills, #experience, #education, #case-studies, #certifications, footer {
+header, main, #about, #skills, #experience, #education, #certifications, footer {
   padding-inline: var(--sp-6);
   padding-inline: max(var(--sp-6), calc((100% - var(--content-w)) / 2));
 }
@@ -1328,7 +1328,7 @@ a:active {
   border-radius: 0;
 }
 /* ---------- info sections ---------- */
-#about, #skills, #experience, #education, #case-studies, #certifications {
+#about, #skills, #experience, #education, #certifications {
   padding-block: var(--sp-20);
   background: rgba(26, 29, 41, 0.6);  /* Semi-transparent to show particles */
   backdrop-filter: blur(10px);  /* Glass effect */
@@ -1366,7 +1366,7 @@ a:active {
 
 /* Make content above floating effects */
 #about > *, #skills > *, #experience > *, #education > *, 
-#case-studies > *, #certifications > * {
+#certifications > * {
   position: relative;
   z-index: 1;
 }
@@ -1379,7 +1379,7 @@ a:active {
 }
 
 #about > h2, #skills > h2, #experience > h2, #education > h2, 
-#case-studies > h2, #certifications > h2 {
+#certifications > h2 {
   margin-bottom: var(--sp-10);
   color: var(--c-text-bright);
 }
@@ -1482,7 +1482,7 @@ a:active {
   color: var(--c-text);
 }
 
-/* case studies and certifications */
+/* Certifications */
 .entries {
   list-style: none;
   padding: 0;
@@ -2575,6 +2575,260 @@ body.archive-dialog-open { overflow: hidden; }
   .achievement-dialog.is-closing .achievement-dialog__panel { animation: none; }
   #certifications .achievement-card__trigger:hover,
   #certifications .achievement-card__trigger:focus-visible { transform: none; }
+}
+
+/* ---------- demonstrated strengths and skills ---------- */
+#about .strength-heading {
+  margin: var(--sp-8) 0 var(--sp-2);
+}
+
+#about .strength-heading h3 {
+  margin: 0 0 6px;
+  color: var(--c-text-bright);
+  font-size: var(--fs-h3);
+}
+
+#about .strength-heading p {
+  margin: 0;
+  color: var(--c-text-dim);
+  font-size: var(--fs-small);
+}
+
+#about .skill-groups.strength-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin-top: var(--sp-3);
+}
+
+#about .strength-item {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(190,201,220,.13);
+}
+
+#about .strength-item:last-child { border-bottom: 0; }
+
+.strength-art {
+  display: grid;
+  width: 82px;
+  aspect-ratio: 1;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(128,183,219,.28);
+  border-radius: 13px;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(77,168,207,.2), transparent 65%),
+    repeating-linear-gradient(0deg, transparent 0 4px, rgba(120,190,219,.035) 4px 5px),
+    linear-gradient(145deg, #122338, #101722);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 8px 16px rgba(0,0,0,.24);
+  color: #76bfea;
+}
+
+.strength-art svg { width: 72px; height: 72px; }
+.strength-art--fullstack { border-color: rgba(117,216,205,.34); color: #75d8cd; background-color: #102329; }
+.strength-art--ai { border-color: rgba(138,196,255,.34); color: #8ac4ff; background-color: #101c30; }
+
+.strength-copy { min-width: 0; }
+
+.strength-copy h4 {
+  margin: 0 0 5px;
+  color: var(--c-text-bright);
+  font-size: var(--fs-h4);
+  line-height: 1.35;
+}
+
+.strength-copy h4 span {
+  margin-right: 5px;
+  color: var(--c-led);
+  font-family: var(--font-mono, monospace);
+  font-size: .9em;
+}
+
+.strength-copy > p {
+  margin: 0;
+  color: var(--c-text);
+  font-size: var(--fs-small);
+  line-height: var(--lh-relaxed);
+}
+
+.strength-copy > .strength-evidence {
+  margin-top: 4px;
+  color: var(--c-text-dim);
+  font-size: var(--fs-xs);
+}
+
+.strength-evidence strong {
+  color: #cfb867;
+  font-family: var(--font-mono, monospace);
+  font-size: .9em;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 480px) {
+  #about .strength-item { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
+  .strength-art { width: 64px; border-radius: 10px; }
+  .strength-art svg { width: 58px; height: 58px; }
+  .strength-copy h4 { font-size: 1rem; }
+}
+
+/* Skills archive: an open, readable inventory in the established console palette. */
+#skills {
+  background:
+    radial-gradient(ellipse at 84% 10%, rgba(80,177,166,.075), transparent 38%),
+    linear-gradient(135deg, rgba(33,37,53,.78), rgba(25,31,44,.84));
+}
+
+#skills > .skills-archive-heading {
+  margin-bottom: clamp(24px, 4vw, 40px);
+}
+
+#skills .skills-archive-heading h2 {
+  margin: 0;
+  color: var(--c-text-bright);
+  font-size: clamp(2rem, 3.5vw, 2.7rem);
+}
+
+#skills .skills-intro {
+  max-width: 62ch;
+  margin: 10px 0 0;
+  color: #b8c0ce;
+  font-size: clamp(.98rem, 1.15vw, 1.08rem);
+  line-height: 1.65;
+}
+
+#skills .skill-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(22px, 3vw, 42px);
+  align-items: start;
+}
+
+#skills .skill-group {
+  --skill-accent: #86d8cf;
+  min-width: 0;
+  padding-top: 15px;
+  border-top: 1px solid color-mix(in srgb, var(--skill-accent) 50%, rgba(180,195,220,.2));
+}
+
+#skills .skill-group--platforms { --skill-accent: #f0cc62; }
+#skills .skill-group--tools { --skill-accent: #b9a0f2; }
+
+#skills .skill-group h3 {
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+  color: #f2ead0;
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+  line-height: 1.4;
+}
+
+#skills .skill-group .tags {
+  display: flex;
+  align-content: start;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 0;
+}
+
+#skills .skill-group .tags li {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid rgba(173,190,218,.25);
+  border-radius: 5px;
+  background: rgba(11,16,25,.48);
+  color: #e1e6ef;
+  font-size: 12px;
+  text-transform: none;
+  line-height: 1.35;
+}
+
+#skills .skill-group .lvl {
+  margin: 0 0 0 3px;
+  padding: 2px 5px;
+  border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: var(--fw-bold);
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+#skills .skill-level--intermediate { color: #77bdf7; }
+#skills .skill-level--proficient { color: #6cdda1; }
+#skills .skill-level--learning { color: #dfc36f; }
+
+.skills-archive-note {
+  margin: 24px 0 0;
+  color: #aeb8c8;
+  font-size: var(--fs-xs);
+}
+
+header nav { gap: 10px; }
+
+header nav a {
+  padding-inline: clamp(12px, 1.5vw, 22px);
+  font-size: clamp(11px, .86vw, 13px);
+}
+
+/* Keep the section directory within reach as visitors move through the page. */
+header nav[aria-label="Sections"] {
+  position: fixed;
+  z-index: 1000;
+  left: 50%;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  transform: translateX(-50%);
+  border: 1px solid rgba(174, 187, 216, .32);
+  border-radius: 13px;
+  background: rgba(27, 31, 44, .94);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .1);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+header nav[aria-label="Sections"]::-webkit-scrollbar { display: none; }
+
+header nav[aria-label="Sections"] a {
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding-inline: clamp(12px, 1.2vw, 18px);
+}
+
+footer { padding-bottom: calc(var(--sp-16) + 64px + env(safe-area-inset-bottom)); }
+
+@media (min-width: 720px) and (max-width: 1099px) {
+  #skills .skill-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #skills .skill-group:last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 719px) {
+  #skills .skill-groups { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  #skills .skill-group { padding-top: 12px; }
+  header nav { gap: 7px; }
+  header nav a { min-height: 40px; padding-inline: 11px; font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #skills::after { animation: none; }
 }
 
 /* A small vintage desktop for browsing personal and experience photos. */
