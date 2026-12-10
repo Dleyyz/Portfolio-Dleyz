@@ -1,0 +1,66 @@
+╔══════════════════════════════════════════════════════════════╗
+║                 🎮 PORTFOLIO - HOW TO VIEW 🎮                 ║
+╚══════════════════════════════════════════════════════════════╝
+
+⚠️  IMPORTANT: Don't open index.html directly!
+    Your projects won't show up.
+
+✅  TO VIEW YOUR PORTFOLIO:
+
+    1. Double-click: start-server.bat
+       (Browser will open automatically)
+
+    OR
+
+    2. Open PowerShell/Terminal here and type:
+       python -m http.server 8000
+       Then go to: http://localhost:8000
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📝 TO EDIT PROJECTS:
+
+    Open: catalog.txt
+    
+    Each project looks like:
+    
+    [project]
+    title: Your Project Name
+    description: What it does
+    tags: kotlin, firebase, android
+    image: images/screenshot.png
+    alt: Screenshot description
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📸 TO ADD SCREENSHOTS:
+
+    1. Put image in: images/ folder
+    2. Update catalog.txt:
+       image: images/my-screenshot.png
+       alt: Description of image
+    3. Save and refresh browser
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📚 HELP FILES:
+
+    README.md - Quick start guide
+    TROUBLESHOOTING.md - Fix common issues
+    FOLDER-STRUCTURE.md - How to organize files
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✨ YOUR PROJECTS (5 total):
+
+    1. Blood Donation Management System
+    2. Smart Learning Educational Game
+    3. Minikepek Ordering System
+    4. Kitly
+    5. Trackly
+
+    All ready to display!
+
+╔══════════════════════════════════════════════════════════════╗
+║           👉 DOUBLE-CLICK: start-server.bat 👈              ║
+╚══════════════════════════════════════════════════════════════╝

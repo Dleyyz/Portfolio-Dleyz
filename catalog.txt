@@ -1,0 +1,85 @@
+# PROJECT CATALOG - the only file you edit to add or change projects.
+#
+# Each project starts with a [project] line followed by "key: value" lines.
+#   title        required
+#   description  required
+#   tags         optional, comma-separated
+#   source       optional, link to the source code
+#   image        optional, path to a screenshot or picture inside this site,
+#                for example images/my-app.png or images/blood-donation/screenshot.png
+#                (16:10 aspect ratio works best, 640x400px recommended)
+#   alt          required when image is set, one line describing the picture
+#                for people who cannot see it
+#   demo         optional, https URL of a browser-run build of the app.
+#                Adds a "Try live demo" button. It must be on a different
+#                origin (domain) than this site (use GitHub Pages, Netlify, etc.)
+#   requires     optional, comma-separated browser features the demo needs
+#                (supported: wasm, webgl)
+#   device       optional, phone (default) or browser. Use browser for a
+#                website demo: it opens in a browser-window frame and the
+#                console widens to the full page width.
+#
+# Lines starting with # are comments. Remove "[Placeholder]" from a value
+# once it holds your real content.
+#
+# FOLDER ORGANIZATION:
+# - images/              - all project screenshots
+# - images/project-name/ - organize by project if you have multiple images
+# - assets/              - PDFs, videos, other files
+#
+# See FOLDER-STRUCTURE.md for detailed examples and best practices.
+
+[project]
+title: Blood Donation Management System
+description: Team project (3 people): an Android blood donation management app built with Kotlin and Firebase. It handles appointment booking, blood status tracking, and donation history.
+tags: kotlin, firebase, android
+image: images/placeholder.svg
+alt: Screenshot placeholder for Blood Donation Management System
+# When you have a real screenshot, replace the line above with:
+# image: images/blood-donation.png
+# alt: Home screen showing blood donation history and appointment booking interface
+# source: https://github.com/yourusername/blood-donation-app
+# demo: https://yourusername.github.io/blood-donation-demo/
+# device: phone
+
+[project]
+title: Smart Learning Educational Game
+description: An Android educational game built with Kotlin and Firebase for real-time data management. Won 1st Best Innovator, Diploma category.
+tags: kotlin, firebase, android
+image: images/placeholder.svg
+alt: Screenshot placeholder for Smart Learning Educational Game
+# image: images/smart-learning.png
+# alt: Game screen showing educational quiz interface with colorful animations
+# source: https://github.com/yourusername/smart-learning-game
+
+[project]
+title: Minikepek Ordering System
+description: An ordering website built with PHP to improve order simulation and real-time usage.
+tags: php, web, mysql
+image: images/placeholder.svg
+alt: Screenshot placeholder for Minikepek Ordering System
+# image: images/minikepek.png
+# alt: Restaurant ordering dashboard showing menu items and order management
+# source: https://github.com/yourusername/minikepek-ordering
+# demo: https://yourusername.github.io/minikepek-demo/
+# device: browser
+
+[project]
+title: Kitly
+description: An AI-powered studio operations and inventory app for media facilities. An AI Production Orchestrator turns a plain-language request into a compatible gear-and-room bundle checked against real-time availability. The camera scans QR codes for equipment check-in and check-out, returns need a photo of the item's condition, and an admin dashboard keeps audit logs.
+tags: ai, qr scanner, mobile, firebase
+image: images/Kitly%20Icon.jpeg
+alt: Kitly app icon, showing a green camera and the Kitly name
+# image: images/kitly/dashboard.png
+# alt: Dashboard showing studio equipment inventory with QR code scanner interface
+# source: https://github.com/yourusername/kitly
+
+[project]
+title: Trackly
+description: A proposed role-based app for AMDK Abuwu, the bottled drinking water product of P28 UIN K.H. Abdurrahman Wahid Pekalongan. It connects ordering, inventory information, and order-status tracking to replace manual spreadsheets. Presented as a design concept; user testing is planned.
+tags: logistics, ux design, research, figma
+image: images/Trackly%20Icon.jpeg
+alt: Trackly app icon, showing a blue and green package symbol with the Trackly name
+# image: images/trackly/mockup.png
+# alt: Mobile app mockup showing order tracking and inventory management screens
+# source: https://github.com/yourusername/trackly-design
