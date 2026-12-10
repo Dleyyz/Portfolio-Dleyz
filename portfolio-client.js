@@ -911,12 +911,11 @@ function initSmoothNavigation() {
       if (targetElement) {
         document.querySelectorAll('.section-directory a[aria-current="location"]').forEach(link => link.removeAttribute('aria-current'));
         this.setAttribute('aria-current', 'location');
-        const headerOffset = 80; // Offset for fixed header if any
         const elementPosition = targetElement.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+        const destination = elementPosition + window.pageYOffset;
 
         window.scrollTo({
-          top: offsetPosition,
+          top: destination,
           behavior: 'smooth'
         });
         
@@ -1076,8 +1075,16 @@ function initLampToggle() {
     // Toggle lamp state
     lamp.classList.toggle('lamp-off');
     header.classList.toggle('lamp-off');
-    lamp.setAttribute('aria-pressed', String(!lamp.classList.contains('lamp-off')));
-    setArcadeConsolePower?.(!lamp.classList.contains('lamp-off'));
+    const isOff = lamp.classList.contains('lamp-off');
+    document.body.classList.toggle('lamp-off', isOff);
+    document.querySelectorAll('body > :not(header)').forEach(region => {
+      region.inert = isOff;
+    });
+    const heroLayout = header.querySelector('.hero-layout');
+    if (heroLayout) heroLayout.inert = isOff;
+    lamp.setAttribute('aria-pressed', String(!isOff));
+    lamp.setAttribute('aria-label', isOff ? 'Turn lamp on to restore the portfolio' : 'Turn lamp off to power down the portfolio');
+    setArcadeConsolePower?.(!isOff);
     swing();
   });
 }

@@ -1957,6 +1957,28 @@ article.is-selected > button.card-inspect {
   width: 100%;
 }
 
+/* The lamp controls the ambient power state for the complete portfolio. */
+header.lamp-off {
+  filter: brightness(.62) saturate(.68);
+  transition: filter .65s var(--ease);
+}
+
+body > :not(header) {
+  transition: filter .65s var(--ease);
+}
+
+body.lamp-off > :not(header) {
+  filter: brightness(.46) saturate(.58);
+  pointer-events: none;
+}
+
+header.lamp-off .hero-layout { pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  header.lamp-off,
+  body > :not(header) { transition: none; }
+}
+
 /* ---------- achievement archive ---------- */
 #certifications {
   --archive-ink: #f2ead0;
